@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.1.1 — 2026-12-09
+- Floating contact button is now white with a soft shadow (no orange)
+
 ## v1.1.0 — 2026-12-09
 - Restored the orange gradient on primary buttons (kept shadow-free)
 - Removed the "Redesign concept" corner label
