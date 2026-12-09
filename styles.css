@@ -1223,3 +1223,8 @@ fieldset.ff { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 @media (max-width: 639px) { .wall { transform: translate(-50%, -50%) scale(var(--ws)) rotateX(26deg) rotateZ(-18deg); } }
 @media (min-width: 640px) and (max-width: 1023px) { .wall { transform: translate(-30%, -50%) scale(var(--ws)) rotateX(26deg) rotateZ(-18deg); } }
+
+/* cross-border: sits on a light grey card so it reads apart from the apps section */
+#world .world { padding: 64px; border-radius: 36px; background: #F1EFEC; }
+@media (max-width: 1023px) { #world .world { padding: 40px; border-radius: 28px; } }
+@media (max-width: 639px) { #world .world { padding: 24px 20px; border-radius: 24px; } }

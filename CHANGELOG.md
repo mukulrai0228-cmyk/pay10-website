@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.2.2 — 2026-12-09
+- Cross-border section now sits on a light grey card
+
 ## v1.2.1 — 2026-12-09
 - Apps phone wall moved left (less empty space); no longer pauses on hover, so it is always moving
 
