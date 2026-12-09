@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.1.2 — 2026-12-09
+- Hero background video toned down to 75% opacity
+
 ## v1.1.1 — 2026-12-09
 - Floating contact button is now white with a soft shadow (no orange)
 
