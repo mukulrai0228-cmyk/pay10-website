@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pay10 — homepage redesign concept</title>
+  <meta name="description" content="A redesign concept for the Pay10 India homepage: payment gateway, UPI, consumer and merchant apps, and cross-border payments.">
+  <meta name="theme-color" content="#FFF8F0">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="https://www.pay10.in/images/common/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=47">
+</head>
+<body>
+<!--
+  Pay10 homepage — redesign concept.
+  Unsolicited design exploration. Not affiliated with or endorsed by Pay10.
+  Brand kept as-is: Outfit, gradient #FFBB07 → #FF8105 → #EF1A23, the Pay10 logo and "Ab se Pay nahi, Pay10".
+  Every fact on the page comes from pay10.in (Dec 2026). App screens are HTML stand-ins (SLOT comments) until real screenshots arrive.
+-->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gBrand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFBB07"/><stop offset=".5" stop-color="#FF8105"/><stop offset="1" stop-color="#EF1A23"/></linearGradient>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 8h6M9 12h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3M4 7.5V17a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 7.5ZM16.5 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M7 15h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.2 3 7.8 7 9.5 4-1.7 7-5.3 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.7 3.7 5.7 3.7 9s-1.2 6.3-3.7 9c-2.5-2.7-3.7-5.7-3.7-9S9.5 5.7 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8ZM12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c1.2-3.5 3.8-5 7-5s5.8 1.5 7 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__row">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top" aria-label="Pay10 home"><img src="https://www.pay10.in/images/common/logo.svg" alt="Pay10" width="64" height="40"></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#gateway">Products</a>
+      <a href="#developers">Developers</a>
+      <a href="#trust">Company</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#start">Contact sales <svg class="btn__arrow"><use href="#i-arrow"/></svg></a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <a href="#gateway">Products</a><a href="#developers">Developers</a><a href="#trust">Company</a>
+    <a class="btn btn--primary" href="#start">Contact sales</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero" data-anim>
+  <canvas class="hero__fx" id="heroFx" aria-hidden="true"></canvas>
+  <div class="hero__grain" aria-hidden="true"></div>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <h1 data-enter style="--d:0" aria-label="Payments for every business in India">Payments for every <span class="rot" id="heroRot" aria-hidden="true"><span class="rot__w grad-text is-on">kirana store.</span><span class="rot__w grad-text">D2C brand.</span><span class="rot__w grad-text">exporter.</span><span class="rot__w grad-text">school.</span><span class="rot__w grad-text">enterprise.</span></span></h1>
+      <p class="hero__lead" data-enter style="--d:1">UPI, cards, wallet and cross-border in one place. 0.95% fee, no setup cost.</p>
+      <div class="btn-row" data-enter style="--d:2">
+        <a class="btn btn--primary btn--lg" href="#apps">Get the Pay10 app <svg class="btn__arrow"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="hero__facts" data-enter style="--d:3">
+        <li><b>2017</b><span>Building payments since</span></li>
+        <li><b>100+</b><span>Enterprise businesses</span></li>
+        <li><b>100+</b><span>Payment options</span></li>
+      </ul>
+    </div>
+
+    <div class="hero__visual" data-enter style="--d:2" role="img" aria-label="A customer scans a UPI QR code in the Pay10 app, pays 240 rupees, and the shop's Pay10 Soundbox announces the payment as it settles to the merchant's bank.">
+      <!-- SLOT: hero phone — replace the HTML screens with real Pay10 app screenshots when available -->
+      <div class="phone phone--hero" id="heroPhone" data-state="home">
+        <div class="phone__notch"></div>
+        <div class="phone__screen">
+          <div class="sbar"><span>9:41</span><span class="sbar__r"><i></i><i></i><i></i><b></b></span></div>
+
+          <!-- home -->
+          <div class="view" data-view="home">
+            <div class="app-head">
+              <div class="app-avatar">AK</div>
+              <div><small>Namaste,</small><strong>Aarav</strong></div>
+              <img class="app-logo" src="https://www.pay10.in/images/common/logo.svg" alt="">
+            </div>
+            <div class="wallet-card">
+              <small>Pay10 Wallet</small>
+              <strong>₹2,450.00</strong>
+              <span class="wallet-card__chip">Linked: 3 bank accounts</span>
+            </div>
+            <div class="qa">
+              <span class="qa__b" data-act="scan"><svg><use href="#i-scan"/></svg><span>Scan &amp; pay</span></span>
+              <span class="qa__b"><svg><use href="#i-send"/></svg><span>To mobile</span></span>
+              <span class="qa__b"><svg><use href="#i-bank"/></svg><span>To bank</span></span>
+              <span class="qa__b"><svg><use href="#i-bill"/></svg><span>Bills</span></span>
+            </div>
+            <div class="recent">
+              <small>Recent</small>
+              <div class="recent__row"><i style="--c:#FFBB07">PS</i><i style="--c:#FF8105">RM</i><i style="--c:#EF1A23">AS</i><i style="--c:#7a4a2a">NK</i><i style="--c:#c2410c">DJ</i></div>
+            </div>
+            <div class="promo"><svg><use href="#i-bolt"/></svg><span>FASTag recharge in 2 taps</span></div>
+          </div>
+
+          <!-- scan -->
+          <div class="view view--dark" data-view="scan">
+            <div class="cam">
+              <div class="cam__frame">
+                <div class="cam__qr" id="heroQr"></div>
+                <span class="cam__line"></span>
+                <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+              </div>
+              <p>Scan any UPI QR code</p>
+              <span class="cam__found"><svg><use href="#i-check"/></svg>Annapurna Sweets</span>
+            </div>
+          </div>
+
+          <!-- amount -->
+          <div class="view" data-view="amount">
+            <div class="payee">
+              <div class="payee__av">AS</div>
+              <strong>Annapurna Sweets</strong>
+              <small>Lajpat Nagar · Verified merchant</small>
+            </div>
+            <div class="amount"><span data-amount>₹240</span><i class="caret"></i></div>
+            <div class="note">Kaju katli, 250 g</div>
+            <div class="from"><svg><use href="#i-bank"/></svg><span>Bank account ••4821</span></div>
+            <span class="pay-btn">Pay ₹240</span>
+          </div>
+
+          <!-- pin -->
+          <div class="view" data-view="pin">
+            <div class="pin-head"><small>Paying Annapurna Sweets</small><strong>₹240.00</strong></div>
+            <p class="pin-label">Enter UPI PIN</p>
+            <div class="pin"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="keypad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span></span><span>0</span><span><svg><use href="#i-check"/></svg></span></div>
+          </div>
+
+          <!-- success -->
+          <div class="view view--success" data-view="success">
+            <div class="burst" aria-hidden="true"></div>
+            <div class="tick"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="m15 27 7.5 7.5L37.5 19"/></svg></div>
+            <strong class="paid">₹240 paid</strong>
+            <small>to Annapurna Sweets</small>
+            <div class="ref"><span>UPI ref</span><b>4182 7730 9124</b></div>
+            <div class="ref"><span>From</span><b>Bank ••4821</b></div>
+            <span class="done-btn">Done</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="float float--sound" id="sbCard">
+        <div class="float__icon"><svg><use href="#i-speaker"/></svg></div>
+        <div>
+          <small>Pay10 Soundbox</small>
+          <strong>“₹240 received on Pay10”</strong>
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+
+      <div class="float float--settle" id="stCard">
+        <div class="float__top"><small>Today’s collections</small><span class="badge"><i></i>Settling instantly</span></div>
+        <strong data-settle>₹1,48,240</strong>
+        <div class="bars" aria-hidden="true"><i style="--h:.42"></i><i style="--h:.58"></i><i style="--h:.36"></i><i style="--h:.72"></i><i style="--h:.5"></i><i style="--h:.86"></i><i class="bars__live" style="--h:.64"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GATEWAY ============ -->
+<section class="section" id="gateway" data-anim>
+  <div class="wrap">
+    <div class="head">
+      <h2>Payment Gateway. <span class="muted">Built for success rates.</span></h2>
+      <p class="head__lead">Every payment takes its healthiest route.</p>
+    </div>
+    <div class="routing card" id="routing" role="img" aria-label="Diagram: payments by UPI, cards, netbanking, Pay10 Wallet, UPI QR and payment links flow into Pay10's smart routing, which picks the healthiest acquirer route and settles the money to the merchant's bank account."></div>
+    <div class="gw-row">
+      <div class="gw-price">
+        <span class="gw-price__num"><span class="grad-text">0.95%</span></span>
+        <p>Platform fee on all transactions. <span class="muted">No setup fee, no hidden charges. 18% GST applies.</span></p>
+      </div>
+      <ul class="gw-feats">
+        <li><svg><use href="#i-repeat"/></svg><div><b>Smart Routing &amp; Faster Settlements</b><span>Best route per payment, faster payouts.</span></div></li>
+        <li><svg><use href="#i-bolt"/></svg><div><b>Easy Onboarding &amp; Integration</b><span>Digital onboarding and flexible APIs.</span></div></li>
+        <li><svg><use href="#i-window"/></svg><div><b>Robust Security &amp; Compliance</b><span>PCI DSS-compliant infrastructure.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK (scroll-driven layers) ============ -->
+<section class="stack" id="stack" aria-labelledby="stackTitle">
+  <div class="stack__pin">
+    <div class="wrap stack__inner">
+      <h2 class="stack__head" id="stackTitle">Four layers. <span class="muted">One payment.</span></h2>
+      <div class="stack__fit"><div class="stack__stage">
+        <div class="slab slab--base"><svg viewBox="0 0 440 340" aria-hidden="true"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F2EAE2"/></linearGradient></defs><polygon points="12.2,164.0 220.0,284.0 220.0,310.0 12.2,190.0" fill="#E8DDD3"/><polygon points="427.8,164.0 220.0,284.0 220.0,310.0 427.8,190.0" fill="#D9CCC0"/><polygon points="220.0,44.0 427.8,164.0 220.0,284.0 12.2,164.0" fill="url(#g0)" stroke="#FFFFFF" stroke-width="1"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 44.0)"><rect x="14" y="14" width="212" height="212" rx="14" fill="none" stroke="#E6D7CA" stroke-width="1.4"/><path d="M14 70 H40 V40 H90 M226 170 H196 V200 H150 M70 226 V196 H40" fill="none" stroke="#F0C9A2" stroke-width="1.6"/><circle cx="90" cy="40" r="3.2" fill="#FF8105"/><circle cx="150" cy="200" r="3.2" fill="#FF8105"/><circle cx="40" cy="196" r="3.2" fill="#FF8105"/><circle cx="200" cy="40" r="3.2" fill="#FF8105"/><circle cx="40" cy="150" r="3.2" fill="#FF8105"/><g transform="translate(232 120) rotate(90)"><text x="0" y="0" font-size="9" font-weight="700" letter-spacing="2" fill="#B7A396" text-anchor="middle">RBI · PA · PA-CB · PPI</text></g></g><polygon points="133.4,134.0 220.0,184.0 220.0,214.0 133.4,164.0" fill="#EFE6DE"/><polygon points="306.6,134.0 220.0,184.0 220.0,214.0 306.6,164.0" fill="#E2D6CB"/><polygon points="220.0,84.0 306.6,134.0 220.0,184.0 133.4,134.0" fill="#FFFFFF" stroke="rgba(255,255,255,.7)" stroke-width="1"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 14.0)"><g transform="translate(120 120)"><path d="M0 -26 L22 -17 V2 C22 16 11 24 0 28 C-11 24 -22 16 -22 2 V-17 Z" fill="#FFF1E2" stroke="#FF8105" stroke-width="3" stroke-linejoin="round"/><path d="M-9 1 L-2 8 L11 -6" fill="none" stroke="#FF8105" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div>
+        <div class="slab slab--settle"><svg viewBox="0 0 440 340" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FFC233"/></linearGradient></defs><polygon points="12.2,164.0 220.0,284.0 220.0,310.0 12.2,190.0" fill="#F2A814"/><polygon points="427.8,164.0 220.0,284.0 220.0,310.0 427.8,190.0" fill="#DE930A"/><polygon points="220.0,44.0 427.8,164.0 220.0,284.0 12.2,164.0" fill="url(#g1)" stroke="#FFF2C7" stroke-width="1"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 44.0)"><path d="M44 60 H120 V96 M60 182 H120 V146 M196 60 V100 H160" fill="none" stroke="#FFF4D6" stroke-width="3" stroke-linecap="round" opacity=".9"/><text x="18" y="228" font-size="10" font-weight="800" letter-spacing="2.4" fill="#B97806" text-anchor="start">SETTLEMENTS</text></g><polygon points="164.6,142.0 220.0,174.0 220.0,196.0 164.6,164.0" fill="#F4DFA9"/><polygon points="275.4,142.0 220.0,174.0 220.0,196.0 275.4,164.0" fill="#E9CC85"/><polygon points="220.0,110.0 275.4,142.0 220.0,174.0 164.6,142.0" fill="#FFFDF6" stroke="rgba(255,255,255,.7)" stroke-width="1"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 22.0)"><g transform="translate(120 120)"><g fill="none" stroke="#B26B00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-22 -8 L0 -22 L22 -8 Z"/><path d="M-14 -2 V16 M-4 -2 V16 M6 -2 V16 M14 -2 V16"/><path d="M-24 22 H24"/></g></g></g><path d="M200.4,82.0 L200.4,88.0 A19.6,11.3 0 0 0 239.6,88.0 L239.6,82.0 Z" fill="#E7A21A"/><ellipse cx="220.0" cy="82.0" rx="19.6" ry="11.3" fill="#FFF6DC" stroke="rgba(255,255,255,.8)"/><path d="M200.4,76.0 L200.4,82.0 A19.6,11.3 0 0 0 239.6,82.0 L239.6,76.0 Z" fill="#E7A21A"/><ellipse cx="220.0" cy="76.0" rx="19.6" ry="11.3" fill="#FFF6DC" stroke="rgba(255,255,255,.8)"/><path d="M200.4,70.0 L200.4,76.0 A19.6,11.3 0 0 0 239.6,76.0 L239.6,70.0 Z" fill="#E7A21A"/><ellipse cx="220.0" cy="70.0" rx="19.6" ry="11.3" fill="#FFF6DC" stroke="rgba(255,255,255,.8)"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 26.0)"><g transform="translate(44 44)"><text x="0" y="4" font-size="13" font-weight="800" letter-spacing="0" fill="#C77F00" text-anchor="middle">₹</text></g></g><path d="M82.6,166.0 L82.6,172.0 A19.6,11.3 0 0 0 121.8,172.0 L121.8,166.0 Z" fill="#E7A21A"/><ellipse cx="102.2" cy="166.0" rx="19.6" ry="11.3" fill="#FFF6DC" stroke="rgba(255,255,255,.8)"/><path d="M82.6,160.0 L82.6,166.0 A19.6,11.3 0 0 0 121.8,166.0 L121.8,160.0 Z" fill="#E7A21A"/><ellipse cx="102.2" cy="160.0" rx="19.6" ry="11.3" fill="#FFF6DC" stroke="rgba(255,255,255,.8)"/><path d="M82.6,154.0 L82.6,160.0 A19.6,11.3 0 0 0 121.8,160.0 L121.8,154.0 Z" fill="#E7A21A"/><ellipse cx="102.2" cy="154.0" rx="19.6" ry="11.3" fill="#FFF6DC" stroke="rgba(255,255,255,.8)"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 26.0)"><g transform="translate(60 196)"><text x="0" y="4" font-size="13" font-weight="800" letter-spacing="0" fill="#C77F00" text-anchor="middle">₹</text></g></g><path d="M332.0,158.0 L332.0,164.0 A19.6,11.3 0 0 0 371.2,164.0 L371.2,158.0 Z" fill="#E7A21A"/><ellipse cx="351.6" cy="158.0" rx="19.6" ry="11.3" fill="#FFF6DC" stroke="rgba(255,255,255,.8)"/><path d="M332.0,152.0 L332.0,158.0 A19.6,11.3 0 0 0 371.2,158.0 L371.2,152.0 Z" fill="#E7A21A"/><ellipse cx="351.6" cy="152.0" rx="19.6" ry="11.3" fill="#FFF6DC" stroke="rgba(255,255,255,.8)"/><path d="M332.0,146.0 L332.0,152.0 A19.6,11.3 0 0 0 371.2,152.0 L371.2,146.0 Z" fill="#E7A21A"/><ellipse cx="351.6" cy="146.0" rx="19.6" ry="11.3" fill="#FFF6DC" stroke="rgba(255,255,255,.8)"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 26.0)"><g transform="translate(196 44)"><text x="0" y="4" font-size="13" font-weight="800" letter-spacing="0" fill="#C77F00" text-anchor="middle">₹</text></g></g></svg></div>
+        <div class="slab slab--route"><svg viewBox="0 0 440 340" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA552"/><stop offset="1" stop-color="#FF7A0A"/></linearGradient></defs><polygon points="12.2,164.0 220.0,284.0 220.0,310.0 12.2,190.0" fill="#E2640B"/><polygon points="427.8,164.0 220.0,284.0 220.0,310.0 427.8,190.0" fill="#C8520A"/><polygon points="220.0,44.0 427.8,164.0 220.0,284.0 12.2,164.0" fill="url(#g2)" stroke="#FFD2A6" stroke-width="1"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 44.0)"><g fill="none" stroke="#FFE1C2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".95"><path d="M0 120 H70"/><path d="M110 120 C150 120 150 60 240 60"/><path d="M110 120 H240"/><path d="M110 120 C150 120 150 180 240 180"/><path d="M120 0 V60 M120 240 V180"/></g><circle cx="30" cy="120" r="6" fill="#FFF4E8" stroke="#E2640B" stroke-width="2"/><circle cx="200" cy="60" r="6" fill="#FFF4E8" stroke="#E2640B" stroke-width="2"/><circle cx="200" cy="180" r="6" fill="#FFF4E8" stroke="#E2640B" stroke-width="2"/><circle cx="120" cy="30" r="6" fill="#FFF4E8" stroke="#E2640B" stroke-width="2"/><circle cx="120" cy="210" r="6" fill="#FFF4E8" stroke="#E2640B" stroke-width="2"/><circle cx="214" cy="120" r="8" fill="#18B26B" stroke="#fff" stroke-width="2"/><g transform="translate(232 196) rotate(90)"><text x="0" y="0" font-size="10" font-weight="800" letter-spacing="2.4" fill="#FFF1E2" text-anchor="middle">SMART ROUTING</text></g></g><path d="M162.2,135.0 L162.2,149.0 A31.8,18.4 0 0 0 225.9,149.0 L225.9,135.0 Z" fill="#F1D9C2"/><ellipse cx="194.0" cy="135.0" rx="31.8" ry="18.4" fill="#FFFFFF" stroke="rgba(255,255,255,.8)"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 30.0)"><g transform="translate(90 120)"><g fill="none" stroke="#E2640B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12 6 H-2 C6 6 6 -8 12 -8"/><path d="M6 -14 L12 -8 L6 -2"/></g></g></g><path d="M198.0,200.0 L198.0,212.0 A22.0,12.7 0 0 0 242.0,212.0 L242.0,200.0 Z" fill="#F1D9C2"/><ellipse cx="220.0" cy="200.0" rx="22.0" ry="12.7" fill="#FFFFFF" stroke="rgba(255,255,255,.8)"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 32.0)"><g transform="translate(168 168)"><path d="M-8 0 L-2 6 L9 -6" fill="none" stroke="#18B26B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div>
+        <div class="slab slab--accept"><svg viewBox="0 0 440 340" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FBF1E7"/></linearGradient></defs><polygon points="12.2,164.0 220.0,284.0 220.0,310.0 12.2,190.0" fill="#EFE2D5"/><polygon points="427.8,164.0 220.0,284.0 220.0,310.0 427.8,190.0" fill="#E2D2C3"/><polygon points="220.0,44.0 427.8,164.0 220.0,284.0 12.2,164.0" fill="url(#g3)" stroke="#FFFFFF" stroke-width="1"/><polygon points="171.5,78.0 220.0,106.0 220.0,118.0 171.5,90.0" fill="#F1E6DB"/><polygon points="268.5,78.0 220.0,106.0 220.0,118.0 268.5,90.0" fill="#E6D8CA"/><polygon points="220.0,50.0 268.5,78.0 220.0,106.0 171.5,78.0" fill="#FFFFFF" stroke="rgba(255,255,255,.7)" stroke-width="1"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 32.0)"><text x="46" y="50" font-size="10" font-weight="800" letter-spacing="1.2" fill="#C2410C" text-anchor="middle">UPI</text></g><polygon points="235.6,115.0 284.1,143.0 284.1,155.0 235.6,127.0" fill="#F1E6DB"/><polygon points="332.6,115.0 284.1,143.0 284.1,155.0 332.6,127.0" fill="#E6D8CA"/><polygon points="284.1,87.0 332.6,115.0 284.1,143.0 235.6,115.0" fill="#FFFFFF" stroke="rgba(255,255,255,.7)" stroke-width="1"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 32.0)"><text x="120" y="50" font-size="10" font-weight="800" letter-spacing="1.2" fill="#C2410C" text-anchor="middle">CARDS</text></g><polygon points="107.4,115.0 155.9,143.0 155.9,155.0 107.4,127.0" fill="#F1E6DB"/><polygon points="204.4,115.0 155.9,143.0 155.9,155.0 204.4,127.0" fill="#E6D8CA"/><polygon points="155.9,87.0 204.4,115.0 155.9,143.0 107.4,115.0" fill="#FFFFFF" stroke="rgba(255,255,255,.7)" stroke-width="1"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 32.0)"><text x="46" y="124" font-size="8.5" font-weight="800" letter-spacing="1.2" fill="#C2410C" text-anchor="middle">WALLET</text></g><path d="M183.3,148.0 L183.3,164.0 A36.7,21.2 0 0 0 256.7,164.0 L256.7,148.0 Z" fill="#E69500"/><ellipse cx="220.0" cy="148.0" rx="36.7" ry="21.2" fill="#FFBB07" stroke="rgba(255,255,255,.8)"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 28.0)"><g transform="translate(120 120)"><rect x="-12" y="-14" width="6" height="28" rx="1" fill="#fff"/><circle cx="7" cy="-4" r="9" fill="#fff"/></g></g><polygon points="299.7,152.0 348.2,180.0 348.2,192.0 299.7,164.0" fill="#F1E6DB"/><polygon points="396.7,152.0 348.2,180.0 348.2,192.0 396.7,164.0" fill="#E6D8CA"/><polygon points="348.2,124.0 396.7,152.0 348.2,180.0 299.7,152.0" fill="#FFFFFF" stroke="rgba(255,255,255,.7)" stroke-width="1"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 32.0)"><text x="194" y="50" font-size="10" font-weight="800" letter-spacing="1.2" fill="#C2410C" text-anchor="middle">QR</text></g><polygon points="43.3,152.0 91.8,180.0 91.8,192.0 43.3,164.0" fill="#F1E6DB"/><polygon points="140.3,152.0 91.8,180.0 91.8,192.0 140.3,164.0" fill="#E6D8CA"/><polygon points="91.8,124.0 140.3,152.0 91.8,180.0 43.3,152.0" fill="#FFFFFF" stroke="rgba(255,255,255,.7)" stroke-width="1"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 32.0)"><text x="46" y="198" font-size="10" font-weight="800" letter-spacing="1.2" fill="#C2410C" text-anchor="middle">POS</text></g><polygon points="235.6,189.0 284.1,217.0 284.1,229.0 235.6,201.0" fill="#F1E6DB"/><polygon points="332.6,189.0 284.1,217.0 284.1,229.0 332.6,201.0" fill="#E6D8CA"/><polygon points="284.1,161.0 332.6,189.0 284.1,217.0 235.6,189.0" fill="#FFFFFF" stroke="rgba(255,255,255,.7)" stroke-width="1"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 32.0)"><text x="194" y="124" font-size="10" font-weight="800" letter-spacing="1.2" fill="#C2410C" text-anchor="middle">LINKS</text></g><polygon points="107.4,189.0 155.9,217.0 155.9,229.0 107.4,201.0" fill="#F1E6DB"/><polygon points="204.4,189.0 155.9,217.0 155.9,229.0 204.4,201.0" fill="#E6D8CA"/><polygon points="155.9,161.0 204.4,189.0 155.9,217.0 107.4,189.0" fill="#FFFFFF" stroke="rgba(255,255,255,.7)" stroke-width="1"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 32.0)"><text x="120" y="198" font-size="10" font-weight="800" letter-spacing="1.2" fill="#C2410C" text-anchor="middle">EMI</text></g><polygon points="171.5,226.0 220.0,254.0 220.0,266.0 171.5,238.0" fill="#F1E6DB"/><polygon points="268.5,226.0 220.0,254.0 220.0,266.0 268.5,238.0" fill="#E6D8CA"/><polygon points="220.0,198.0 268.5,226.0 220.0,254.0 171.5,226.0" fill="#FFFFFF" stroke="rgba(255,255,255,.7)" stroke-width="1"/><g transform="matrix(0.8660 0.5 -0.8660 0.5 220.0 32.0)"><text x="194" y="198" font-size="8.5" font-weight="800" letter-spacing="1.2" fill="#C2410C" text-anchor="middle">NETBANK</text></g></svg></div>
+      </div></div>
+      <div class="stack__copy">
+        <div class="stack__step is-on"><h3>Built on RBI licences</h3><p>Payment Aggregator, cross-border and prepaid instruments.</p></div>
+        <div class="stack__step"><h3>Money that lands fast</h3><p>Automated settlements and payouts to your bank.</p></div>
+        <div class="stack__step"><h3>The best route, every time</h3><p>Each payment goes where it is most likely to succeed.</p></div>
+        <div class="stack__step"><h3>Every way India pays</h3><p>UPI, cards, QR, links and 100+ payment options.</p></div>
+        <div class="stack__step"><h3>Every way to get paid. <span class="grad-text">One platform.</span></h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UPI ============ -->
+<section class="section section--alt" id="upi" data-anim>
+  <div class="wrap">
+    <div class="head head--split">
+      <div>
+        <h2>Three ways to take UPI. <span class="muted">Plus links that get paid.</span></h2>
+      </div>
+      <p class="head__lead">Counter, checkout or subscription. Every payment shows up live.</p>
+    </div>
+    <div class="upi-grid">
+      <article class="ucard" id="uQr" data-step="gen">
+        <div class="ucard__stage">
+          <div class="dq">
+            <div class="dq__top"><span>Order <b data-oid>#4817</b></span><b data-oamt>₹1,299</b></div>
+            <div class="dq__code" id="dqCode"></div>
+            <span class="dq__sweep"></span>
+            <div class="dq__paid"><svg><use href="#i-check"/></svg>Paid</div>
+          </div>
+        </div>
+        <h3><svg><use href="#i-qr"/></svg>Dynamic QR</h3>
+        <p>A fresh QR per order, amount filled in.</p>
+      </article>
+
+      <article class="ucard" id="uIntent" data-step="a">
+        <div class="ucard__stage">
+          <div class="ck">
+            <div class="ck__row"><span>Your order</span><b>₹499</b></div>
+            <div class="ck__btn"><svg><use href="#i-phone"/></svg>Pay with a UPI app</div>
+            <div class="ck__sheet">
+              <span class="ck__spin"></span>
+              <p class="ck__t1">Opening your UPI app</p>
+              <p class="ck__t2"><svg><use href="#i-check"/></svg>Approved in the app</p>
+            </div>
+          </div>
+        </div>
+        <h3><svg><use href="#i-phone"/></svg>UPI Intent</h3>
+        <p>One tap opens the customer’s UPI app.</p>
+      </article>
+
+      <article class="ucard" id="uAuto" data-step="0">
+        <div class="ucard__stage">
+          <div class="ap">
+            <div class="ap__head"><span>Autopay mandate</span><b>₹799 / month</b></div>
+            <div class="ap__months"><i>Jan</i><i>Feb</i><i>Mar</i><i>Apr</i><i>May</i><i>Jun</i></div>
+            <div class="ap__foot"><span class="ap__dot"></span><span data-apmsg>Debited on the 5th, automatically</span></div>
+          </div>
+        </div>
+        <h3><svg><use href="#i-repeat"/></svg>UPI Autopay</h3>
+        <p>Recurring mandates, approved once.</p>
+      </article>
+
+      <article class="ucard" id="uLink" data-step="a">
+        <div class="ucard__stage">
+          <div class="pl">
+            <div class="pl__in">Can I pay online for the hamper?</div>
+            <div class="pl__link"><svg><use href="#i-link"/></svg><span data-ltext></span><i class="caret"></i></div>
+            <div class="pl__bubble">Hi Meera, here’s the link for the Diwali hamper order. ₹2,500</div>
+            <div class="pl__note"><span class="pl__ic"><svg><use href="#i-check"/></svg></span><div><b>₹2,500 received</b><small>Payment link · just now</small></div></div>
+          </div>
+        </div>
+        <h3><svg><use href="#i-link"/></svg>Payment links</h3>
+        <p>Share on any chat, get an alert when paid.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPS ============ -->
+<section class="section" id="apps" data-anim>
+  <div class="wrap apps">
+    <div class="apps__copy">
+      <h2>One app to pay. <span class="muted">One to get paid.</span></h2>
+      <div class="apps__tabs" role="tablist" aria-label="Choose an app">
+        <button role="tab" aria-selected="true" aria-controls="appC" id="tabC">Pay10 app</button>
+        <button role="tab" aria-selected="false" aria-controls="appB" id="tabB">Pay10 Biz</button>
+        <span class="apps__tabs-ind" aria-hidden="true"></span>
+      </div>
+      <div class="apps__panel" id="appC" role="tabpanel" aria-labelledby="tabC">
+        <p class="apps__lead">Pay bills, send money and see every bank account in one place.</p>
+        <ul class="ticks">
+          <li><svg><use href="#i-check"/></svg>Send and receive securely</li>
+          <li><svg><use href="#i-check"/></svg>All bank accounts, one view</li>
+          <li><svg><use href="#i-check"/></svg>Live transaction history</li>
+        </ul>
+        <div class="stores">
+          <a href="https://apps.apple.com/in/app/pay10-india/id6804961349" target="_blank" rel="noopener"><img src="https://www.pay10.in/images/home/revamp_page_imgs/app_store.svg" alt="Download on the App Store" width="143" height="48"></a>
+          <a href="https://play.google.com/store/apps/details?id=in.pay10.wallet.app" target="_blank" rel="noopener"><img src="https://www.pay10.in/images/home/revamp_page_imgs/play_store.svg" alt="Get it on Google Play" width="143" height="48"></a>
+        </div>
+      </div>
+      <div class="apps__panel" id="appB" role="tabpanel" aria-labelledby="tabB" hidden>
+        <p class="apps__lead">Take payments and watch settlements land, right from your phone.</p>
+        <ul class="ticks">
+          <li><svg><use href="#i-check"/></svg>UPI, cards, POS and QR</li>
+          <li><svg><use href="#i-check"/></svg>Settlements in one dashboard</li>
+          <li><svg><use href="#i-check"/></svg>Live sales tracking</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="apps__stage apps__stage--wall" data-show="c">
+      <div class="wall">
+      <!-- SLOT: consumer app — replace with real Pay10 app screenshot(s) -->
+      <div class="phone phone--app phone--c is-app" id="phoneC" data-step="list" role="img" aria-label="The Pay10 app paying an electricity bill.">
+        <div class="phone__notch"></div>
+        <div class="phone__screen">
+          <div class="sbar"><span>9:41</span><span class="sbar__r"><i></i><i></i><i></i><b></b></span></div>
+          <div class="bl">
+            <div class="bl__head"><strong>Pay bills</strong><small>Due this week: 2</small></div>
+            <div class="bl__grid">
+              <div class="bl__t bl__t--hot"><svg><use href="#i-bolt"/></svg>Electricity</div>
+              <div class="bl__t"><svg><use href="#i-globe"/></svg>Broadband</div>
+              <div class="bl__t"><svg><use href="#i-card"/></svg>Credit card</div>
+              <div class="bl__t"><svg><use href="#i-repeat"/></svg>FASTag</div>
+              <div class="bl__t"><svg><use href="#i-phone"/></svg>Mobile</div>
+              <div class="bl__t"><svg><use href="#i-bill"/></svg>Gas</div>
+            </div>
+            <div class="bl__due">
+              <div class="bl__due-top"><span><svg><use href="#i-bolt"/></svg>Electricity · CA ••3381</span><b>₹1,846</b></div>
+              <small>Due 12 Dec · Reminder set</small>
+              <span class="bl__pay">Pay ₹1,846</span>
+            </div>
+            <div class="bl__ok"><span class="bl__okic"><svg><use href="#i-check"/></svg></span><div><b>Bill paid</b><small>₹1,846 · receipt saved to history</small></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone phone--app phone--d is-app" id="phoneD" data-step="type" role="img" aria-label="The Pay10 app sending money to a contact.">
+        <div class="phone__notch"></div>
+        <div class="phone__screen">
+          <div class="sbar"><span>9:41</span><span class="sbar__r"><i></i><i></i><i></i><b></b></span></div>
+          <div class="sm">
+            <div class="sm__to"><span class="sm__av">RS</span><div><b>Riya Sharma</b><small>Bank ••6610 · verified</small></div></div>
+            <p class="sm__amt">₹<span data-smamt>0</span></p>
+            <p class="sm__note">For dinner</p>
+            <div class="sm__keys"><i data-k="1">1</i><i data-k="2">2</i><i data-k="3">3</i><i data-k="4">4</i><i data-k="5">5</i><i data-k="6">6</i><i data-k="7">7</i><i data-k="8">8</i><i data-k="9">9</i><i data-k=".">.</i><i data-k="0">0</i><i data-k="x">⌫</i></div>
+            <span class="sm__btn">Send</span>
+            <div class="sm__ok"><span class="bl__okic"><svg><use href="#i-check"/></svg></span><b data-smsent>₹1,500 sent</b><small>to Riya Sharma</small></div>
+          </div>
+        </div>
+      </div>
+      <!-- SLOT: merchant app — replace with real Pay10 Biz screenshot(s) -->
+      <div class="phone phone--app phone--b is-biz" id="phoneB" role="img" aria-label="The Pay10 Biz app showing live payments arriving at a shop.">
+        <div class="phone__notch"></div>
+        <div class="phone__screen">
+          <div class="sbar"><span>9:41</span><span class="sbar__r"><i></i><i></i><i></i><b></b></span></div>
+          <div class="bz">
+            <div class="bz__head"><div><small>Annapurna Sweets</small><strong>Pay10 Biz</strong></div><span class="bz__live"><i></i>Live</span></div>
+            <div class="bz__total"><small>Collected today</small><strong data-bztotal>₹38,460</strong><span>Settled to bank ••2290</span></div>
+            <div class="bz__devs"><span><svg><use href="#i-speaker"/></svg>Soundbox 1</span><span><svg><use href="#i-qr"/></svg>Counter QR</span><span><svg><use href="#i-card"/></svg>POS 2</span></div>
+            <small class="bz__lbl">Payments</small>
+            <ul class="bz__list" data-bzlist></ul>
+          </div>
+        </div>
+      </div>
+      <div class="phone phone--app phone--e is-biz" id="phoneE" role="img" aria-label="The Pay10 Biz app showing settlements arriving in the bank.">
+        <div class="phone__notch"></div>
+        <div class="phone__screen">
+          <div class="sbar"><span>9:41</span><span class="sbar__r"><i></i><i></i><i></i><b></b></span></div>
+          <div class="st">
+            <small>Settlements</small>
+            <strong data-sttotal>₹1,48,240</strong>
+            <span class="st__sub">Settled this week · Bank ••2290</span>
+            <div class="st__bars" data-stbars><i style="--h:42%"></i><i style="--h:64%"></i><i style="--h:38%"></i><i style="--h:80%"></i><i style="--h:56%"></i><i style="--h:72%"></i><i style="--h:90%"></i></div>
+            <div class="st__days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+            <ul class="st__list" data-stlist></ul>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORLD ============ -->
+<section class="section" id="world" data-anim>
+  <div class="wrap world">
+    <div class="world__copy">
+      <h2 aria-live="polite"><span data-wh>Cross Border Payments Solution</span> <span class="muted" data-wsub>Import &amp; Export</span></h2>
+      <div class="seg" role="tablist" aria-label="Choose your business">
+        <button role="tab" aria-selected="true" data-mode="in">Indian merchant</button>
+        <button role="tab" aria-selected="false" data-mode="out">Global merchant</button>
+        <span class="seg__ind" aria-hidden="true"></span>
+      </div>
+      <p class="world__lead" data-wlead>Accept and make international payments across 150+ countries with secure, compliant infrastructure built for global import and export businesses.</p>
+      <ul class="world__facts">
+        <li><svg><use href="#i-shield"/></svg><span>RBI-Authorised Infrastructure</span></li>
+        <li><svg><use href="#i-globe"/></svg><span>Global Payment Coverage</span></li>
+        <li><svg><use href="#i-window"/></svg><span>One Platform. Complete Visibility.</span></li>
+        <li><svg><use href="#i-user"/></svg><span>Digital Onboarding</span></li>
+      </ul>
+    </div>
+    <div class="world__stage">
+      <canvas id="globe" aria-hidden="true"></canvas>
+      <div class="fx-card" id="fxCard" aria-live="polite">
+        <div class="fx-card__top"><span class="fx-card__flag" data-fxflag>GB</span><small data-fxfrom>Payment from London</small></div>
+        <div class="fx-card__amts"><b data-fxsrc>£1,200.00</b><svg><use href="#i-arrow"/></svg><b class="fx-card__dst" data-fxdst>₹1,41,600</b></div>
+        <small class="fx-card__note" data-fxnote>Settled in INR · Export invoice #EX-2291</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEVELOPERS ============ -->
+<section class="section section--alt" id="developers" data-anim>
+  <div class="wrap">
+    <div class="head head--split">
+      <div>
+        <h2>Go live fast. <span class="muted">Integrate your way.</span></h2>
+      </div>
+      <p class="head__lead">Four ways to plug Pay10 into your business.</p>
+    </div>
+    <div class="dev">
+      <div class="code" id="code">
+        <div class="code__bar">
+          <span class="code__dots"><i></i><i></i><i></i></span>
+          <div class="code__tabs" role="tablist" aria-label="Language">
+            <button role="tab" aria-selected="true" data-lang="node">Node.js</button>
+            <button role="tab" aria-selected="false" data-lang="python">Python</button>
+            <button role="tab" aria-selected="false" data-lang="php">PHP</button>
+            <button role="tab" aria-selected="false" data-lang="java">Java</button>
+            <button role="tab" aria-selected="false" data-lang="dotnet">.NET</button>
+          </div>
+        </div>
+        <pre class="code__body"><code data-code></code><i class="caret caret--code"></i></pre>
+        <div class="code__resp">
+          <span class="code__status" data-cstatus><i></i>201 Created</span>
+          <pre data-cresp></pre>
+        </div>
+      </div>
+      <div class="dev__methods">
+        <a class="dm" href="#close"><span class="dm__ic"><svg><use href="#i-window"/></svg></span><div><b>Hosted payment page</b><span>A secure checkout page, ready to link.</span></div><svg class="dm__go"><use href="#i-arrow"/></svg></a>
+        <a class="dm" href="#close"><span class="dm__ic"><svg><use href="#i-phone"/></svg></span><div><b>Mobile SDK</b><span>Take payments inside your Android or iOS app.</span></div><svg class="dm__go"><use href="#i-arrow"/></svg></a>
+        <a class="dm" href="#close"><span class="dm__ic"><svg><use href="#i-code"/></svg></span><div><b>Direct API</b><span>Full control over the payment flow.</span></div><svg class="dm__go"><use href="#i-arrow"/></svg></a>
+        <a class="dm" href="#close"><span class="dm__ic"><svg><use href="#i-plug"/></svg></span><div><b>E-Commerce Plugins</b><span>Eight popular plugins for online stores.</span></div><svg class="dm__go"><use href="#i-arrow"/></svg></a>
+        <div class="langs" aria-label="Server libraries">
+          <img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/php/php-original.svg" alt="PHP" width="28" height="28">
+          <img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/dotnetcore/dotnetcore-original.svg" alt=".NET" width="28" height="28">
+          <img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/java/java-original.svg" alt="Java" width="28" height="28">
+          <img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/python/python-original.svg" alt="Python" width="28" height="28">
+          <img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/nodejs/nodejs-original.svg" alt="Node.js" width="28" height="28">
+          <span>Secure, PCI DSS-compliant payment processing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<section class="section" id="trust" data-anim>
+  <div class="wrap">
+    <div class="head head--split">
+      <div>
+        <h2>Our Regulatory <span class="muted">Framework</span></h2>
+      </div>
+      <p class="head__lead">Compliance built in, not bolted on.</p>
+    </div>
+    <ol class="tl" id="timeline">
+      <li><b>2017</b><span>Founded in India to power online payments</span></li>
+      <li><b>2020</b><span>100+ payment options, payouts and automated settlements</span></li>
+      <li><b>2022</b><span>Omni-channel platform across online and in-store</span></li>
+      <li class="tl__key"><b>2023</b><span>RBI authorisation as a Payment Aggregator</span></li>
+      <li class="tl__key"><b>2024</b><span>RBI licence for cross-border payment aggregation</span></li>
+      <li class="tl__key"><b>2025</b><span>RBI licence for prepaid payment instruments</span></li>
+      <span class="tl__track" aria-hidden="true"><span class="tl__fill"></span></span>
+    </ol>
+    <div class="trust-row">
+      <div class="certs" aria-label="Certified by">
+        <div class="cert"><img src="https://www.pay10.in/images/home/revamp_page_imgs/certified1.png" alt="ISO 27001 certified" height="96"></div>
+        <div class="cert"><img src="https://www.pay10.in/images/home/revamp_page_imgs/certified3.png" alt="PCI DSS certified, level 1 service provider" height="96"></div>
+      </div>
+      <div class="logos">
+        <h3>Trusted by</h3>
+        <div class="logos__grid">
+          <div><img src="https://www.pay10.in/images/home/revamp_page_imgs/trustedby1.png" alt="IRCTC"></div>
+          <div><img src="https://www.pay10.in/images/home/revamp_page_imgs/trustedby2.png" alt="BSES"></div>
+          <div><img src="https://www.pay10.in/images/home/revamp_page_imgs/trustedby3.png" alt="Rentomojo"></div>
+          <div><img src="https://www.pay10.in/images/home/revamp_page_imgs/trustedby4.png" alt="BlackBuck"></div>
+          <div><img src="https://www.pay10.in/images/home/revamp_page_imgs/trustedby5.png" alt="Country Delight"></div>
+          <div class="logos__stat"><b>100+</b><span>enterprise businesses</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GET STARTED ============ -->
+<section class="section section--alt" id="start" data-anim>
+  <div class="wrap">
+    <form class="sform sform--wide" id="startForm" novalidate data-endpoint="">
+      <div class="sform__top">
+        <h2>Talk to Pay10. <span class="muted">Two quick steps.</span></h2>
+        <div class="sform__head">
+          <p class="sform__count" id="stepCount">Step 1 of 2</p>
+          <div class="sform__bar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+      <p class="sform__alert" id="formNotice" role="alert" hidden></p>
+      <div class="sform__step" data-step="1">
+        <fieldset class="ff ff--svc">
+          <legend>What do you need? <em>*</em></legend>
+          <div class="svc">
+            <label class="svc__o"><input type="radio" name="services" value="pg" required><span class="svc__ic"><svg><use href="#i-card"/></svg></span><b>Payment Gateway</b><small>Accept payments online</small></label>
+            <label class="svc__o"><input type="radio" name="services" value="im" required><span class="svc__ic"><svg><use href="#i-globe"/></svg></span><b>Cross-border, India</b><small>Get paid from abroad</small></label>
+            <label class="svc__o"><input type="radio" name="services" value="gm" required><span class="svc__ic"><svg><use href="#i-globe"/></svg></span><b>Cross-border, global</b><small>Sell to customers in India</small></label>
+            <label class="svc__o"><input type="radio" name="services" value="ppi" required><span class="svc__ic"><svg><use href="#i-wallet"/></svg></span><b>Prepaid instruments</b><small>Wallets and prepaid cards</small></label>
+          </div>
+          <p class="ff__err" hidden></p>
+        </fieldset>
+        <div class="sform__row">
+          <div class="ff">
+            <label for="company">Company name <em>*</em></label>
+            <input id="company" type="text" name="company_name" required autocomplete="organization" placeholder="Legal business name">
+            <p class="ff__err" hidden></p>
+          </div>
+          <button class="btn btn--ink btn--lg" type="button" data-next>Continue <svg class="btn__arrow"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="sform__step" data-step="2" hidden>
+        <div class="sform__grid">
+          <div class="ff">
+            <label for="fname">Full name <em>*</em></label>
+            <input id="fname" type="text" name="name" required autocomplete="name" placeholder="Your full name">
+            <p class="ff__err" hidden></p>
+          </div>
+          <div class="ff">
+            <label for="email">Work email <em>*</em></label>
+            <input id="email" type="email" name="email" required autocomplete="email" placeholder="you@company.com">
+            <p class="ff__err" hidden></p>
+          </div>
+          <div class="ff">
+            <label for="mobile">Mobile number <em>*</em></label>
+            <div class="ff__phone">
+              <span aria-hidden="true">+91</span>
+              <input id="mobile" type="tel" name="mobile" required inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit number">
+            </div>
+            <p class="ff__err" hidden></p>
+          </div>
+        </div>
+        <div class="ff">
+          <label for="msg">How can we help? <em>*</em></label>
+          <textarea id="msg" name="message" rows="4" required placeholder="Tell us about your business and expected volumes"></textarea>
+          <p class="ff__err" hidden></p>
+        </div>
+        <div class="ff">
+          <label class="consent"><input type="checkbox" name="termsAccepted" required><span>I agree to the <a href="https://www.pay10.in/terms-and-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a> and consent to the processing of my personal data as described in the <a href="https://www.pay10.in/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+          <p class="ff__err" hidden></p>
+        </div>
+        <div class="sform__actions">
+          <button class="btn btn--light btn--lg" type="button" data-back>Back</button>
+          <button class="btn btn--primary btn--lg" type="submit">Send message</button>
+        </div>
+      </div>
+      <div class="sform__done" id="formDone" hidden tabindex="-1"><span><svg><use href="#i-check"/></svg></span><b>Message sent</b><p>We have your details and will be in touch.</p></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CLOSE ============ -->
+<section class="close" id="close" data-anim>
+  <div class="wrap">
+    <div class="close__card close__card--split close__card--soft" id="closeCard">
+      <p class="close__word" aria-hidden="true">Pay10</p>
+      <div class="close__body">
+        <p class="close__line" aria-label="Ab se Pay nahi, Pay10.">
+          <span class="close__w" aria-hidden="true">Ab se <span class="close__rot" id="closeRot"><span class="close__x is-on">Pay</span><span class="close__x">cash</span><span class="close__x">cheque</span><span class="close__x">queue</span></span></span>
+          <span class="close__w close__w--b" aria-hidden="true">nahi, Pay<span class="close__ten">10</span></span>
+        </p>
+        <p class="close__lede">Scan, tap or share a link. Pay10 takes care of the rest.</p>
+        <a class="btn btn--ink btn--lg" href="#apps">Get the Pay10 app <svg class="btn__arrow"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="close__phone" id="closeStage" aria-hidden="true">
+        <svg class="close__ring" viewBox="0 0 600 600"><circle cx="300" cy="300" r="298" fill="none" stroke="rgba(29,18,13,.32)" stroke-width="1.6" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
+        <div class="close__orbs"><span class="orb"><svg><use href="#i-send"/></svg>UPI</span><span class="orb"><svg><use href="#i-card"/></svg>Cards</span><span class="orb"><svg><use href="#i-qr"/></svg>QR</span><span class="orb"><svg><use href="#i-bank"/></svg>Netbanking</span><span class="orb"><svg><use href="#i-wallet"/></svg>Wallet</span><span class="orb"><svg><use href="#i-link"/></svg>Links</span></div>
+        <div class="phone phone--close" id="closePhone" data-step="done">
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <div class="sbar"><span>9:41</span><span class="sbar__r"><i></i><i></i><i></i><b></b></span></div>
+            <div class="cp">
+              <div class="cp__m"><span class="cp__av" data-cpav>AS</span><div><b data-cpto>Annapurna Sweets</b><small>Verified merchant</small></div></div>
+              <div class="cp__dial">
+                <i class="cp__rip"></i><i class="cp__rip cp__rip--2"></i>
+                <svg viewBox="0 0 120 120"><circle class="cp__track" cx="60" cy="60" r="52"/><circle class="cp__prog" cx="60" cy="60" r="52"/><circle class="cp__fill" cx="60" cy="60" r="44"/><path class="cp__tick" d="M40 61 L54 75 L81 46"/></svg>
+                <div class="cp__conf"><i style="--a:0deg;--c:#FF8105"></i><i style="--a:30deg;--c:#FFBB07"></i><i style="--a:60deg;--c:#18B26B"></i><i style="--a:90deg;--c:#EF1A23"></i><i style="--a:120deg;--c:#FF8105"></i><i style="--a:150deg;--c:#FFBB07"></i><i style="--a:180deg;--c:#18B26B"></i><i style="--a:210deg;--c:#EF1A23"></i><i style="--a:240deg;--c:#FF8105"></i><i style="--a:270deg;--c:#FFBB07"></i><i style="--a:300deg;--c:#18B26B"></i><i style="--a:330deg;--c:#EF1A23"></i></div>
+              </div>
+              <p class="cp__t"><span class="cp__t1">Paying…</span><span class="cp__t2">Payment successful</span></p>
+              <p class="cp__amt" data-cpamt>₹240</p>
+              <ul class="cp__rows">
+                <li><span>Method</span><b data-cpm>UPI</b></li>
+                <li><span>UPI ref</span><b data-cpref>4182 7730 9124</b></li>
+                <li><span>Status</span><b class="cp__g">Settled</b></li>
+              </ul>
+              <span class="cp__btn">Done</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <img src="https://www.pay10.in/images/common/logo.svg" alt="Pay10" width="77" height="48">
+        <p>4 Ring Road, Lajpat Nagar IV, New Delhi 110024</p>
+        <span class="foot__badge"><svg><use href="#i-shield"/></svg>RBI-authorised Payment Aggregator</span>
+        <div class="socials">
+          <a href="https://www.linkedin.com/company/pay10india/" target="_blank" rel="noopener" aria-label="Pay10 on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75ZM9.5 9.75h3.8v1.6h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.13V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4V9.75Z" fill="currentColor"/></svg></a>
+          <a href="https://x.com/Pay10India" target="_blank" rel="noopener" aria-label="Pay10 on X"><svg viewBox="0 0 24 24"><path d="M17.5 3h3.1l-6.8 7.8L21.8 21h-6.3l-4.9-6.4L5 21H1.9l7.3-8.3L1.6 3h6.4l4.4 5.9L17.5 3Zm-1.1 16.2h1.7L7.1 4.7H5.3l11.1 14.5Z" fill="currentColor"/></svg></a>
+          <a href="https://www.instagram.com/pay10india/" target="_blank" rel="noopener" aria-label="Pay10 on Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a>
+          <a href="https://www.youtube.com/@Pay10India" target="_blank" rel="noopener" aria-label="Pay10 on YouTube"><svg viewBox="0 0 24 24"><path d="M22 8.2c-.2-1.6-1-2.7-2.6-2.9C16.9 5 12 5 12 5s-4.9 0-7.4.3C3 5.5 2.2 6.6 2 8.2 1.8 9.8 1.8 12 1.8 12s0 2.2.2 3.8c.2 1.6 1 2.7 2.6 2.9 2.5.3 7.4.3 7.4.3s4.9 0 7.4-.3c1.6-.2 2.4-1.3 2.6-2.9.2-1.6.2-3.8.2-3.8s0-2.2-.2-3.8ZM10 15.2V8.8l5.2 3.2-5.2 3.2Z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <nav class="foot__cols" aria-label="Footer">
+        <div><h3>Payments</h3><a href="https://www.pay10.in/products/payment-gateway">Payment gateway</a><a href="https://www.pay10.in/products/integration-methods">Integration methods</a><a href="https://www.pay10.in/products/bizapp">Pay10 Biz</a><a href="https://www.pay10.in/products/consumer-app">Pay10 app</a></div>
+        <div><h3>Cross-border</h3><a href="https://www.pay10.in/products/international-payments-for-indian-merchants">For Indian merchants</a><a href="https://www.pay10.in/products/accept-payments-from-india">For global merchants</a><a href="https://www.pay10.in/products/upi-for-global-merchants">UPI for global merchants</a></div>
+        <div><h3>Company</h3><a href="https://www.pay10.in/about-us">About</a><a href="https://www.pay10.in/vision-mission">Vision and mission</a><a href="https://www.pay10.in/corporate-information">Corporate information</a><a href="https://www.pay10.in/blog">Blog</a></div>
+        <div><h3>Legal</h3><a href="https://www.pay10.in/terms-and-conditions">Terms</a><a href="https://www.pay10.in/privacy-policy">Privacy</a><a href="https://www.pay10.in/customer-grievances-policy">Grievances policy</a></div>
+      </nav>
+    </div>
+  </div>
+  <!-- The name is not drawn: it is the gap in the dots. Dots thin out towards the top. -->
+  <div class="foot__band" id="footBand" aria-hidden="true">
+    <div class="foot__field" id="footField"><div class="foot__dots"></div></div>
+    <p class="foot__word">Pay10</p>
+  </div>
+  <div class="foot__legal">
+    <div class="wrap">
+      <span>Redesign concept by Mukul Rai. Not affiliated with or endorsed by Pay10. Product names and logos belong to their owners.</span>
+      <button class="foot__totop" id="toTop" type="button">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+    </div>
+  </div>
+</footer>
+
+<div class="concept-tag" id="conceptTag">
+  <span><i></i>Redesign concept · Mukul Rai</span>
+  <button aria-label="Hide concept label">×</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="app.js?v=32" defer></script>
+</body>
+</html>
