@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.1.3 — 2026-12-09
+- Footer Pay10 wordmark centred (equal left and right margins)
+
 ## v1.1.2 — 2026-12-09
 - Hero background video toned down to 75% opacity
 

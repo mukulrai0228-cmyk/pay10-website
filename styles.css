@@ -727,7 +727,7 @@ h2 {
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
-.foot__word { position: absolute; left: var(--gut); bottom: -.05em; margin: 0; font-size: var(--fs); font-weight: 600; line-height: .8; letter-spacing: -.06em; color: var(--cream); white-space: nowrap; user-select: none; pointer-events: none; }
+.foot__word { position: absolute; left: 50%; transform: translateX(-50%); bottom: -.05em; margin: 0; font-size: var(--fs); font-weight: 600; line-height: .8; letter-spacing: -.06em; color: var(--cream); white-space: nowrap; user-select: none; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
   .foot__dots { animation: dfDrift 40s linear infinite; }
   @supports (animation-timeline: view()) {
