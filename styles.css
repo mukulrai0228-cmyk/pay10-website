@@ -1156,14 +1156,13 @@ fieldset.ff { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* apps: looping wall of phones */
 .wall { position: absolute; left: 50%; top: 50%; display: flex; gap: 26px; align-items: flex-start;
-  transform: translate(-16%, -50%) scale(var(--ws)) rotateX(26deg) rotateZ(-18deg); transform-style: preserve-3d; }
+  transform: translate(-32%, -50%) scale(var(--ws)) rotateX(26deg) rotateZ(-18deg); transform-style: preserve-3d; }
 .wall__col { flex: none; }
 .wall__col--2 { margin-top: 170px; }
 .wall__col--3 { margin-top: -40px; }
 .wall__track { display: flex; flex-direction: column; gap: 26px; padding-bottom: 26px; animation: wallUp 38s linear infinite; will-change: transform; }
 .wall__col--2 .wall__track { animation-name: wallDown; animation-duration: 44s; }
 .wall__col--3 .wall__track { animation-duration: 34s; }
-.apps__stage--wall:hover .wall__track { animation-play-state: paused; }
 @keyframes wallUp { to { transform: translateY(-50%); } }
 @keyframes wallDown { from { transform: translateY(-50%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .wall__track { animation: none; } }

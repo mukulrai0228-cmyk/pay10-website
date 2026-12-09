@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.2.1 — 2026-12-09
+- Apps phone wall moved left (less empty space); no longer pauses on hover, so it is always moving
+
 ## v1.2.0 — 2026-12-09
 - Apps section: phone wall is now three tilted columns of eight phones that loop endlessly (alternating directions, pauses on hover)
 - Five new phone screens: scan to pay, wallet, counter QR, payments by method, Soundbox
