@@ -540,6 +540,9 @@ void main(){
     document.fonts && document.fonts.ready.then(moveInd);
 
 
+    const cq = $('[data-cqqr]', sec);
+    if (cq) cq.innerHTML = qrSvg('Pay10 Biz · Annapurna Sweets');
+
     // consumer: pay a bill
     const pc = $('#phoneC');
     // merchant: payments arriving
@@ -622,6 +625,31 @@ void main(){
         total += amt;
       }
     })();
+
+    // Each column holds its phones twice, so the loop has no seam. The second set is a still copy.
+    const hooks = ['data-bzlist', 'data-bztotal', 'data-stlist', 'data-stbars', 'data-sttotal', 'data-smamt', 'data-smsent', 'data-cqqr', 'data-k'];
+    $$('.wall__track', sec).forEach(track => {
+      const originals = [...track.children];
+      originals.forEach(p => {
+        const c = p.cloneNode(true);
+        c.removeAttribute('id');
+        c.setAttribute('aria-hidden', 'true');
+        c.removeAttribute('role');
+        c.inert = true;
+        c.dataset.copy = '1';
+        track.appendChild(c);
+      });
+      setTimeout(() => {
+        originals.forEach((p, i) => {
+          const c = track.children[originals.length + i];
+          c.querySelector('.phone__screen').innerHTML = p.querySelector('.phone__screen').innerHTML;
+          hooks.forEach(h => c.querySelectorAll('[' + h + ']').forEach(el => el.removeAttribute(h)));
+        });
+      }, 1500);
+      originals.forEach(p => { p.dataset.src = '1'; });
+    });
+    $$('.wall .is-app', sec).forEach(p => p.addEventListener('click', () => select('c')));
+    $$('.wall .is-biz', sec).forEach(p => p.addEventListener('click', () => select('b')));
   }
 
   /* ---------- world: globe + currency card ---------- */
