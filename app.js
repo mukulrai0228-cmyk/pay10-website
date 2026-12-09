@@ -71,9 +71,6 @@
     toggle.addEventListener('click', () => setOpen(sheet.hidden));
     sheet.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) setOpen(false); });
-
-    const tag = $('#conceptTag');
-    $('button', tag).addEventListener('click', () => tag.classList.add('is-gone'));
   }
 
   /* ---------- hero: WebGL ribbon in the brand gradient ---------- */

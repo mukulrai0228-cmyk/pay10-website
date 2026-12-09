@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.0 — 2026-12-09
+- Restored the orange gradient on primary buttons (kept shadow-free)
+- Removed the "Redesign concept" corner label
+- Added a floating round "Contact for design" button (bottom right) that opens an email to work@mukulrai.com
+
 ## v1.0.0 — 2026-12-09
 First published version of the Pay10 homepage redesign concept (website only).
 - Hero with rotating headline, single "Get the Pay10 app" action

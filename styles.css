@@ -13,7 +13,7 @@
   --o: #FF8105;
   --r: #EF1A23;
   --grad: linear-gradient(100deg, #FFBB07 0%, #FF8105 48%, #EF1A23 100%);
-  --grad-btn: #1D120D;
+  --grad-btn: linear-gradient(100deg, #F47509 0%, #EC4814 55%, #E3161E 100%);
   --o-ink: #B83A06;
 
   --night: #140A07;
@@ -91,9 +91,9 @@ h2 {
 }
 .btn--lg { height: 54px; padding: 0 26px; font-size: 17px; }
 .btn--primary {
-  color: #fff; background: var(--ink);
+  color: #fff; background: var(--grad-btn);
 }
-.btn--primary:hover { background: #3a2318; }
+.btn--primary:hover { filter: brightness(1.06); }
 .btn--secondary { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .btn--light { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .btn--ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .75); }
@@ -739,11 +739,6 @@ h2 {
 @keyframes dfRise { from { translate: 0 30%; } }
 
 /* concept tag */
-.concept-tag { position: fixed; left: 16px; bottom: 16px; z-index: 25; display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 14px; border-radius: 999px; background: rgba(29, 18, 13, .9); color: #FFF3EA; font-size: 13px; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .5); backdrop-filter: blur(8px); }
-.concept-tag span { display: flex; align-items: center; gap: 8px; }
-.concept-tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--grad); }
-.concept-tag button { width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); color: inherit; font-size: 16px; line-height: 1; }
-.concept-tag.is-gone { display: none; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1279px) {
@@ -842,8 +837,7 @@ h2 {
   .close__chip.c2 { right: 2%; top: 44%; }
   .close__chip b { font-size: 14px; }
   .foot__cols { grid-template-columns: 1fr 1fr; }
-  .concept-tag { left: 10px; bottom: 10px; font-size: 12px; }
-}
+  }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -1151,3 +1145,12 @@ fieldset.ff { border: 0; margin: 0; padding: 0; min-width: 0; }
 .close__word { position: absolute; z-index: 0; left: 40px; bottom: -.2em; margin: 0; font-size: clamp(180px, 26vw, 400px); font-weight: 600; letter-spacing: -.07em; line-height: .8; color: rgba(255, 255, 255, .09); pointer-events: none; user-select: none; }
 .close__x.is-out { transition: opacity .2s linear, transform .3s var(--ease); }
 @media (max-width: 1023px) { .close__card--soft { min-height: 0; } }
+
+/* floating contact button */
+.hire { position: fixed; right: 20px; bottom: 20px; z-index: 25; display: flex; align-items: center; height: 60px; border-radius: 999px; background: var(--grad-btn); color: #fff; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.hire__t { max-width: 0; overflow: hidden; opacity: 0; padding-left: 0; transition: max-width .45s var(--ease), opacity .3s, padding .45s var(--ease); }
+.hire__c { width: 60px; height: 60px; display: grid; place-items: center; flex: none; }
+.hire__c svg { width: 26px; height: 26px; }
+.hire:hover .hire__t, .hire:focus-visible .hire__t { max-width: 200px; opacity: 1; padding-left: 24px; }
+.hire:active { transform: scale(.96); }
+@media (max-width: 639px) { .hire { right: 14px; bottom: 14px; height: 54px; } .hire__c { width: 54px; height: 54px; } }
