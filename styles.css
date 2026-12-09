@@ -1167,8 +1167,8 @@ fieldset.ff { border: 0; margin: 0; padding: 0; min-width: 0; }
 @keyframes wallDown { from { transform: translateY(-50%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .wall__track { animation: none; } }
 .apps__stage--wall::before, .apps__stage--wall::after { content: ""; position: absolute; left: -100vw; right: -100vw; height: 110px; z-index: 3; pointer-events: none; }
-.apps__stage--wall::before { top: 0; background: linear-gradient(var(--cream), rgba(255, 248, 240, 0)); }
-.apps__stage--wall::after { bottom: 0; background: linear-gradient(rgba(255, 248, 240, 0), var(--cream)); }
+.apps__stage--wall::before { top: 0; background: linear-gradient(#F1EFEC, rgba(241, 239, 236, 0)); }
+.apps__stage--wall::after { bottom: 0; background: linear-gradient(rgba(241, 239, 236, 0), #F1EFEC); }
 
 /* new phone screens */
 .sc { position: absolute; inset: 3.1em 0 0; background: #17100C; color: #fff; }
@@ -1224,7 +1224,9 @@ fieldset.ff { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (max-width: 639px) { .wall { transform: translate(-50%, -50%) scale(var(--ws)) rotateX(26deg) rotateZ(-18deg); } }
 @media (min-width: 640px) and (max-width: 1023px) { .wall { transform: translate(-30%, -50%) scale(var(--ws)) rotateX(26deg) rotateZ(-18deg); } }
 
-/* cross-border: sits on a light grey card so it reads apart from the apps section */
-#world .world { padding: 64px; border-radius: 36px; background: #F1EFEC; }
-@media (max-width: 1023px) { #world .world { padding: 40px; border-radius: 28px; } }
-@media (max-width: 639px) { #world .world { padding: 24px 20px; border-radius: 24px; } }
+/* apps: sits on a light grey card */
+#apps .apps { padding: 64px 0 64px 64px; border-radius: 36px; background: #F1EFEC; overflow: hidden; }
+@media (max-width: 1023px) { #apps .apps { padding: 40px 0 0; border-radius: 28px; } #apps .apps__copy { padding-inline: 40px; } }
+@media (max-width: 639px) { #apps .apps { padding: 24px 0 0; border-radius: 24px; } #apps .apps__copy { padding-inline: 20px; } }
+
+@media (min-width: 1024px) and (max-width: 1279px) { .apps__stage--wall { --ws: .8; } .wall { transform: translate(-6%, -50%) scale(var(--ws)) rotateX(26deg) rotateZ(-18deg); } }

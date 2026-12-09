@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.2.3 — 2026-12-09
+- Apps section now sits on the light grey card; cross-border section is back on the plain background
+- Smaller phone wall on narrow desktops so it never overlaps the text
+
 ## v1.2.2 — 2026-12-09
 - Cross-border section now sits on a light grey card
 
