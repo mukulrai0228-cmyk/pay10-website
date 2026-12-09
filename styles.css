@@ -136,7 +136,7 @@ h2 {
 .nav__toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
 .nav__toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
 .sheet {
-  position: fixed; inset: var(--nav) 0 0; background: var(--cream); padding: 24px var(--gut);
+  position: absolute; top: 100%; left: 0; right: 0; height: calc(100vh - var(--nav)); height: calc(100dvh - var(--nav)); overflow-y: auto; background: var(--cream); padding: 24px var(--gut);
   display: flex; flex-direction: column; gap: 4px; z-index: 19;
 }
 .sheet[hidden] { display: none; }
@@ -1154,3 +1154,5 @@ fieldset.ff { border: 0; margin: 0; padding: 0; min-width: 0; }
 .hire:hover .hire__t, .hire:focus-visible .hire__t { max-width: 200px; opacity: 1; padding-left: 24px; }
 .hire:active { transform: scale(.96); }
 @media (max-width: 639px) { .hire { right: 14px; bottom: 14px; height: 54px; } .hire__c { width: 54px; height: 54px; } }
+
+.nav:has(.nav__toggle[aria-expanded="true"]) { background: var(--cream); border-bottom-color: var(--line); }

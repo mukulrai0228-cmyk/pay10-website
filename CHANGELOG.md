@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.1.4 — 2026-12-09
+- Mobile menu: solid cream panel that fills the screen under the bar (it was collapsing and showing the page through it)
+
 ## v1.1.3 — 2026-12-09
 - Footer Pay10 wordmark centred (equal left and right margins)
 
