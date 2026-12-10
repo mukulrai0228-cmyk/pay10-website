@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.4.0 — 2026-12-10
+- Publish the app concept at /app/: the phone alone, no side panels or controls
+- Flow: welcome, phone number, SIM check, passcode, Face ID, KYC now or later, PAN, confirm name, about you, you're in, home
+- Home: real photos for people, real merchant logos, add money with slide to confirm, scan
+
 ## v1.3.0 — 2026-12-10
 - Publish the V3 concept at /v3/ (V1 stays at the root, unchanged)
 - V3 hero: centred phone on a live orange orb, mirrored payment lanes, pause button
