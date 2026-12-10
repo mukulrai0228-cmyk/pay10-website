@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.0 — 2026-12-10
+- Publish the V3 concept at /v3/ (V1 stays at the root, unchanged)
+- V3 hero: centred phone on a live orange orb, mirrored payment lanes, pause button
+- V3 order: payments bento second, Go global and Risk next, Four layers fifth
+- V3 apps card shorter with the phone wall running edge to edge
+- V3 trust section: tighter timeline and one slim band of clients and certificates
+
 ## v1.2.3 — 2026-12-09
 - Apps section now sits on the light grey card; cross-border section is back on the plain background
 - Smaller phone wall on narrow desktops so it never overlaps the text
