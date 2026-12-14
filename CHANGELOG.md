@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.5.1 — 2026-12-14
+- App: demo QR in the scan screen
+- App: close button level with the back button on the add money review step
+
 ## v1.5.0 — 2026-12-14
 - Publish the pitch deck (PDF, 11 slides) at /deck/
 - Add vercel.json so folder URLs keep their trailing slash on Vercel
