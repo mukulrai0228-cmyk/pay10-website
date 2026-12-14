@@ -196,11 +196,7 @@ h2 {
 .phone__screen { position: relative; height: 100%; border-radius: 2.75em; overflow: hidden; background: #fff; color: var(--ink); }
 .phone__notch { position: absolute; z-index: 6; top: 1.05em; left: 50%; width: 6.4em; height: 1.75em; transform: translateX(-50%); background: #0b0604; border-radius: 1em; }
 .sbar { position: relative; z-index: 5; height: 3.1em; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 2.1em .3em; font-size: .8em; font-weight: 600; transition: color .3s; }
-.sbar__r { display: flex; gap: .2em; align-items: flex-end; }
-.sbar__r i { width: .28em; background: currentColor; border-radius: .1em; }
-.sbar__r i:nth-child(1) { height: .45em; } .sbar__r i:nth-child(2) { height: .65em; } .sbar__r i:nth-child(3) { height: .85em; }
-.sbar__r b { width: 1.7em; height: .85em; margin-left: .35em; border-radius: .25em; border: .1em solid currentColor; position: relative; }
-.sbar__r b::after { content: ""; position: absolute; inset: .1em; right: .4em; background: currentColor; border-radius: .1em; }
+.sbar__r { width: 5.58em; height: 1em; flex: none; }
 .phone[data-state="scan"] .sbar { color: #fff; }
 
 .view {
@@ -337,7 +333,7 @@ h2 {
 .wave i:nth-child(4) { animation-delay: -.4s !important; } .wave i:nth-child(5) { animation-delay: -.15s !important; }
 .wave i:nth-child(6) { animation-delay: -.3s !important; } .wave i:nth-child(7) { animation-delay: -.05s !important; }
 @keyframes wave { from { height: 3px; } to { height: 16px; } }
-.float--settle { right: 0; top: 9%; width: 250px; }
+.float--settle { right: 0; top: 17%; width: 250px; }
 .float__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .float--settle strong { font-size: 28px; letter-spacing: -.03em; margin: 4px 0 12px; font-variant-numeric: tabular-nums; }
 .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #0E7A4A; background: #E3F7EC; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
@@ -793,7 +789,7 @@ h2 {
   .float--sound { width: 220px; left: 0; bottom: 4%; gap: 10px; }
   .float--sound strong { font-size: 14px; }
   .float__icon { width: 40px; height: 40px; }
-  .float--settle { width: 176px; right: 0; top: 2%; }
+  .float--settle { width: 176px; right: 0; top: 17%; }
   .float--settle .badge { display: none; }
   .float--settle strong { font-size: 22px; }
   .bars { height: 36px; }

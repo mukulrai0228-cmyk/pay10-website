@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.5.2 (2026-12-14)
+
+- Proper iPhone status bar (signal, Wi-Fi, battery) in the app, on the website phones and in the pitch deck.
+- The status bar stays readable on the scan and home screens, and the website's pop-up and cards no longer cover it.
+
 ## v1.5.1 — 2026-12-14
 - App: demo QR in the scan screen
 - App: close button level with the back button on the add money review step

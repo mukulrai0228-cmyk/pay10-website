@@ -196,11 +196,7 @@ h2 {
 .phone__screen { position: relative; height: 100%; border-radius: 2.75em; overflow: hidden; background: #fff; color: var(--ink); }
 .phone__notch { position: absolute; z-index: 6; top: 1.05em; left: 50%; width: 6.4em; height: 1.75em; transform: translateX(-50%); background: #0b0604; border-radius: 1em; }
 .sbar { position: relative; z-index: 5; height: 3.1em; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 2.1em .3em; font-size: .8em; font-weight: 600; transition: color .3s; }
-.sbar__r { display: flex; gap: .2em; align-items: flex-end; }
-.sbar__r i { width: .28em; background: currentColor; border-radius: .1em; }
-.sbar__r i:nth-child(1) { height: .45em; } .sbar__r i:nth-child(2) { height: .65em; } .sbar__r i:nth-child(3) { height: .85em; }
-.sbar__r b { width: 1.7em; height: .85em; margin-left: .35em; border-radius: .25em; border: .1em solid currentColor; position: relative; }
-.sbar__r b::after { content: ""; position: absolute; inset: .1em; right: .4em; background: currentColor; border-radius: .1em; }
+.sbar__r { width: 5.58em; height: 1em; flex: none; }
 .phone[data-state="scan"] .sbar { color: #fff; }
 
 .view {
@@ -1614,7 +1610,9 @@ fieldset.ff { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* the phone's top island opens when a payment lands */
 #heroPhone .phone__notch { display: flex; align-items: center; overflow: hidden; transition: width .5s var(--ease); }
-#heroPhone .phone__notch.is-live { width: 11.2em; }
+#heroPhone .phone__notch.is-live { width: 8.4em; }
+#heroPhone .sbar { padding: 0 1.45em .3em; }
+#heroPhone .sbar__r { width: 4.75em; height: .85em; margin-bottom: .1em; }
 .isl { display: flex; align-items: center; justify-content: space-between; flex: 1; min-width: 0; padding: 0 .3em; opacity: 0; transition: opacity .18s; }
 .phone__notch.is-live .isl { opacity: 1; transition: opacity .3s .2s; }
 .isl__ic { width: 1.25em; height: 1.25em; flex: none; border-radius: 50%; display: grid; place-items: center; background: #18B26B; color: #fff; }
