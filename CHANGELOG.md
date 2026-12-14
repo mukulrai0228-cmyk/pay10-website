@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.5.0 — 2026-12-14
+- Publish the pitch deck (PDF, 11 slides) at /deck/
+- Add vercel.json so folder URLs keep their trailing slash on Vercel
+
 ## v1.4.0 — 2026-12-10
 - Publish the app concept at /app/: the phone alone, no side panels or controls
 - Flow: welcome, phone number, SIM check, passcode, Face ID, KYC now or later, PAN, confirm name, about you, you're in, home
